@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SKU Travel | Seek · Knowledge · Unite</title>
+    <script>
+      (function(){
+        try {
+          var lang = localStorage.getItem('sku-lang');
+          if(!lang){
+            var nav = (navigator.language || navigator.userLanguage || 'en');
+            lang = nav.indexOf('ar') === 0 ? 'ar' : 'en';
+          }
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+          var theme = localStorage.getItem('sku-theme');
+          if(!theme){
+            var m = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+            theme = m && m.matches ? 'dark' : 'light';
+          }
+          if(theme === 'dark'){
+            document.documentElement.classList.add('dark');
+            document.body && document.body.classList.add('dark');
+            document.documentElement.setAttribute('data-theme','dark');
+            document.body && document.body.setAttribute('data-theme','dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+            document.body && document.body.classList.remove('dark');
+            document.documentElement.setAttribute('data-theme','light');
+            document.body && document.body.setAttribute('data-theme','light');
+          }
+        } catch(e) { /* ignore */ }
+      })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Arabic:wght@300;400;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              sku: {
+                orange: '#F4911F',
+                teal: '#007380',
+                dark: '#112229',
+                cream: '#EBEAE4',
+              }
+            },
+            fontFamily: {
+              sans: ['Bodoni Moda', 'serif'],
+              serif: ['Montserrat', 'Noto Sans Arabic', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      html { scroll-behavior: smooth; }
+      .rtl { direction: rtl; }
+      .ltr { direction: ltr; }
+      body { transition: background-color 0.3s ease, color 0.3s ease; }
+      .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); }
+      .dark .glass { background: rgba(17, 34, 41, 0.8); }
+    </style>
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@^19.2.3",
+        "react/": "https://esm.sh/react@^19.2.3/",
+        "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+        "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+        "framer-motion": "https://esm.sh/framer-motion@^11.11.11"
+      }
+    }
+    </script>
+
+    <!-- Crisp Chat widget (replace YOUR_CRISP_WEBSITE_ID with your actual ID) -->
+    <!-- Get ID after creating a free account at https://crisp.chat/ -->
+    <script>
+      (function(){
+        try {
+          // PLACEHOLDER: replace with your Crisp website ID (e.g., "abcd-1234-efgh-5678")
+          var crispId = window.CRISP_WEBSITE_ID || 'YOUR_CRISP_WEBSITE_ID';
+          if (crispId && crispId !== 'YOUR_CRISP_WEBSITE_ID') {
+            window.$crisp = window.$crisp || [];
+            window.CRISP_WEBSITE_ID = crispId;
+            var d = document;
+            var s = d.createElement('script');
+            s.src = 'https://client.crisp.chat/l.js';
+            s.async = 1;
+            d.getElementsByTagName('head')[0].appendChild(s);
+          } else {
+            // No Crisp ID set — widget will not load. Replace the placeholder to enable Crisp.
+            console.info('Crisp widget not loaded: set CRISP_WEBSITE_ID in index.html or set window.CRISP_WEBSITE_ID');
+          }
+        } catch(e) { console.warn(e); }
+      })();
+    </script>
+
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="index.tsx"></script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
